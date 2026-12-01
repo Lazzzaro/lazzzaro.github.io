@@ -72,7 +72,7 @@
   <script type="application/ld+json" data-stellar-page-meta="">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Lazzaro","sameAs":[]},"dateCreated":"2026-11-23T20:00:00+08:00","dateModified":"2026-11-15T11:59:18+08:00","datePublished":"2026-11-23T20:00:00+08:00","description":"由成都信息工程大学三叶草安全技术小组（Syclover）主办的极客大挑战 2026（SYC GeekChallenge 2026）即将开赛！\n比赛为期一个月，题目按周上新，覆盖 Pwn、Web、Reverse、Misc、Crypto 五大方向。本次比赛主张从赛题中汲取知识，而不是简单地刷题：所有题目均不设前三血加分，新一周题目上线后，之前的题目依然可以继续做、继续提交 flag，非常适合新生...","headline":"极客大挑战2026","mainEntityOfPage":{"@type":"WebPage","@id":"https://lazzzaro.github.io/2026/11/23/match-%E6%9E%81%E5%AE%A2%E5%A4%A7%E6%8C%91%E6%88%982026/"},"publisher":{"@type":"Organization","name":"Lazzaro","sameAs":[]},"url":"https://lazzzaro.github.io/2026/11/23/match-%E6%9E%81%E5%AE%A2%E5%A4%A7%E6%8C%91%E6%88%982026/","image":["https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg"],"keywords":"2026赛","thumbnailUrl":"https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg"}</script>
   <link rel="preconnect" href="https://waline-blog-d3gbzr2yad290351c-1304475470.ap-shanghai.app.tcloudbase.com">
 <link rel="dns-prefetch" href="//waline-blog-d3gbzr2yad290351c-1304475470.ap-shanghai.app.tcloudbase.com">
-<link rel="stylesheet" href="/css/custom.css?v=35">
+<link rel="stylesheet" href="/css/custom.css?v=36">
 <script>
   window.MathJax = {
     tex: {
@@ -464,7 +464,7 @@
     
     <div class="top bread-nav footnote"><div class="top-row"><div class="left" id="breadcrumb"><a class="cap breadcrumb" href="/">主页</a>
 <span class="sep"></span><a class="cap breadcrumb" href="/">文章</a><span class="sep"></span><a class="cap breadcrumb-link" href="/categories/match/">match</a>
-</div><div class="right"><span class="cap reading">74794 字 · 预计阅读 250 分钟</span></div></div><div class="meta-row">
+</div><div class="right"><span class="cap reading">74877 字 · 预计阅读 250 分钟</span></div></div><div class="meta-row">
 <div class="flex-row" id="post-meta"><span class="text created">发布于：<time datetime="2026-11-23T12:00:00.000Z">2026-11-23</time></span><span class="sep updated"></span><span class="text updated">更新于：<time datetime="2026-11-15T03:59:18.000Z">2026-11-15</time></span></div>
 </div></div>
     
@@ -919,7 +919,7 @@ H_0=\mathrm{MD5}(K\parallel M_0),\qquad M_0=\text{cat=stray\&mood=sleeping}.\]<p
 <figure class="highlight python"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> json, math</span><br><span class="line"><span class="keyword">from</span> fractions <span class="keyword">import</span> Fraction</span><br><span class="line"></span><br><span class="line">trace = json.load(<span class="built_in">open</span>(<span class="string">"trace.json"</span>, encoding=<span class="string">"utf-8"</span>))</span><br><span class="line">carrier = <span class="built_in">open</span>(<span class="string">"carrier.txt"</span>, encoding=<span class="string">"utf-8"</span>).read()</span><br><span class="line">start = carrier.index(<span class="string">"每次"</span>)</span><br><span class="line"></span><br><span class="line">states = {start: []}</span><br><span class="line"><span class="keyword">for</span> step <span class="keyword">in</span> trace:</span><br><span class="line">    toks = [c[<span class="string">"token"</span>] <span class="keyword">for</span> c <span class="keyword">in</span> step[<span class="string">"candidates"</span>]]</span><br><span class="line">    nxt = {}</span><br><span class="line">    <span class="keyword">for</span> pos, path <span class="keyword">in</span> states.items():</span><br><span class="line">        <span class="keyword">for</span> k, tok <span class="keyword">in</span> <span class="built_in">enumerate</span>(toks):</span><br><span class="line">            <span class="keyword">if</span> carrier.startswith(tok, pos):</span><br><span class="line">                nxt.setdefault(pos + <span class="built_in">len</span>(tok), path + [k])</span><br><span class="line">    states = nxt</span><br><span class="line"></span><br><span class="line">path = states[<span class="built_in">max</span>(states)]</span><br><span class="line">lo, hi = Fraction(<span class="number">0</span>), Fraction(<span class="number">1</span>)</span><br><span class="line"><span class="keyword">for</span> step, k <span class="keyword">in</span> <span class="built_in">zip</span>(trace, path):</span><br><span class="line">    w = [<span class="built_in">int</span>(c[<span class="string">"weight"</span>]) <span class="keyword">for</span> c <span class="keyword">in</span> step[<span class="string">"candidates"</span>]]</span><br><span class="line">    W, S = <span class="built_in">sum</span>(w), <span class="built_in">sum</span>(w[:k])</span><br><span class="line">    width = hi - lo</span><br><span class="line">    lo, hi = lo + width * Fraction(S, W), lo + width * Fraction(S + w[k], W)</span><br><span class="line"></span><br><span class="line">x, bits = lo, []</span><br><span class="line"><span class="keyword">for</span> _ <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">8</span> * <span class="number">64</span>):</span><br><span class="line">    x *= <span class="number">2</span></span><br><span class="line">    bits.append(<span class="number">1</span> <span class="keyword">if</span> x &gt;= <span class="number">1</span> <span class="keyword">else</span> <span class="number">0</span>)</span><br><span class="line">    <span class="keyword">if</span> x &gt;= <span class="number">1</span>: x -= <span class="number">1</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">take</span>(<span class="params">n</span>):</span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">bytes</span>(<span class="built_in">int</span>(<span class="string">""</span>.join(<span class="built_in">map</span>(<span class="built_in">str</span>, bits[i:i+<span class="number">8</span>])), <span class="number">2</span>) <span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">0</span>, <span class="number">8</span> * n, <span class="number">8</span>))</span><br><span class="line"></span><br><span class="line">length = take(<span class="number">1</span>)[<span class="number">0</span>]</span><br><span class="line"><span class="built_in">print</span>(take(<span class="number">1</span> + length)[<span class="number">1</span>:<span class="number">1</span> + length].decode())</span><br></pre></td></tr></tbody></table></figure>
 <p>把每一步的选择看成算术编码的一个符号：第 $i$ 步候选权重为 $w_{i,j}$，总和 $W_i=\sum_j w_{i,j}$，选中 $k_i$ 后区间收缩为</p>
 \[
-I_i=\left[\frac{S_i}{W_i},\frac{S_i+w_{i,k_i}}{W_i}\right),\qquad S_i=\sum_{j<k_i}w_{i,j}.\]<p>最终区间宽度为 $\prod_i w_{i,k_i}/W_i$，容量约 216.8 bit。取区间下界的二进制展开，前 8 bit 是长度 <code>0x18</code>，随后 24 字节就是 flag。</p>
+I_i=\left[\frac{S_i}{W_i},\frac{S_i+w_{i,k_i}}{W_i}\right),\qquad S_i=\sum_{j&lt;k_i}w_{i,j}.\]<p>最终区间宽度为 $\prod_i w_{i,k_i}/W_i$，容量约 216.8 bit。取区间下界的二进制展开，前 8 bit 是长度 <code>0x18</code>，随后 24 字节就是 flag。</p>
 <p><strong>Flag</strong></p>
 <figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">syc{Y1ZHANG100Y14A10000}</span><br></pre></td></tr></tbody></table></figure>
 <h4 id="还有下一关？"><a href="#还有下一关？" class="headerlink" title="还有下一关？"></a>还有下一关？</h4><blockquote>
@@ -1420,10 +1420,10 @@ t\equiv\frac{r_2-r_1}{g_0}\cdot(m_1')^{-1}\pmod{m_2'},\qquad x=r_1+m_1t.\]<p>合
 </blockquote>
 <p>$n=pq$，其中 $p-1=SR$，$S$ 是 56 个小于 8000 的素数之积再乘 2，$R$ 是 400 bit 素数。题目额外给出：</p>
 \[
-L=Qh+r^2,\qquad Q=ed_r-1=Rt,\quad 1\le t<e,\]\[
+L=Qh+r^2,\qquad Q=ed_r-1=Rt,\quad 1\le t&lt;e,\]\[
 h=2^k+ak^6,\qquad 7000\le k\le9000,\quad 3\le a\le9.\]<p>关键数量级为</p>
 \[
-r^2\approx2^{2046}<2^{7000}\le h,\qquad
+r^2\approx2^{2046}&lt;2^{7000}\le h,\qquad
 Q=\left\lfloor\frac{L}{h}\right\rfloor,\quad r^2=L\bmod h.\]<p>Pollard $p-1$ 取</p>
 \[
 M=R\cdot\operatorname{lcm}(1,2,\dots,8000),\qquad
@@ -1768,7 +1768,7 @@ K_{\text{vault}}
 <ul>
 <li>$bits=1024, \alpha=430, t=496, k_{share}=8, k_{decoy}=2$；</li>
 <li>先随机取一个 $t$ 位奇数 $c$（$c&lt;2^t$）；</li>
-<li>8 个“真实”素数形如\[p_i=c+(m_i\ll t)=c+2^t m_i,\qquad m_i<2^{bits-\alpha-t}=2^{98};\]即它们的低 $t=496$ 位全部相同，都等于 $c$，且 $p_i$ 为 $bits-\alpha=594$ 位素数；</li>
+<li>8 个“真实”素数形如\[p_i=c+(m_i\ll t)=c+2^t m_i,\qquad m_i&lt;2^{bits-\alpha-t}=2^{98};\]即它们的低 $t=496$ 位全部相同，都等于 $c$，且 $p_i$ 为 $bits-\alpha=594$ 位素数；</li>
 <li>另外 2 个“诱饵”素数 $D_i$ 是随机 594 位素数；</li>
 <li>10 个 $Q_i$ 是随机 430 位素数；</li>
 <li>真实模数 $N_i=p_iQ_i$，诱饵模数 $N=D_iQ_i$；</li>
@@ -1785,7 +1785,7 @@ Q_i\equiv r_i\cdot c^{-1}\pmod{T}.\]<p>又因为 $Q_i&lt;2^{430}&lt;2^{496}=T$�
 \[
 x\equiv c^{-1}\pmod{T},\]<p>使它同时满足</p>
 \[
-r_i x\equiv Q_i\pmod{T},\qquad 0<Q_i<2^{430}.\]<p>这是典型的“多个模方程、解都很小”的格问题：每个方程都有 $r_i x-k_iT=Q_i$，其中 $k_i$ 是整数。</p>
+r_i x\equiv Q_i\pmod{T},\qquad 0&lt;Q_i&lt;2^{430}.\]<p>这是典型的“多个模方程、解都很小”的格问题：每个方程都有 $r_i x-k_iT=Q_i$，其中 $k_i$ 是整数。</p>
 <p>取 8 个真实模数组成集合 $S$，构造 $9$ 维格，最后一维专门用来锁定 $x$。为了让各坐标量级相当，把 $Q_i$ 坐标放大 $K=T/2^{430}=2^{66}$ 倍，基矩阵为</p>
 \[
 \begin{pmatrix}
@@ -2100,7 +2100,7 @@ b_i=e_i\oplus(k_i\&0xff)\oplus((k_i\gg11)\&0xff).\]<p>解出的头部为 <code>X
 <p>附件是 Flutter Android 应用。Dart 层 <code>VerificationBridge.verify</code> 只接受 37 字节、<code>SYC{...}</code> 格式的输入，内层 32 字符按下标置换、异或和 8 位循环左移：</p>
 \[
 d_i=\operatorname{rol8}(c_{\pi(i)}\oplus k_i,\ i\bmod8),
-\qquad 0\le i<32.\]<p><code>seed</code> 由 FNV-1a 得到：</p>
+\qquad 0\le i&lt;32.\]<p><code>seed</code> 由 FNV-1a 得到：</p>
 \[
 h_{i+1}=((h_i\oplus d_i)\cdot0x01000193)\bmod2^{32},
 \qquad \text{seed}=h_{32}\oplus0xA17E5EED.\]<p>native 层把 32 字节依次经过 <code>libbridge.so</code> 的三轮 SPN、<code>libworker.so</code> 的四轮 SPN 和解密出的 <code>final_check</code> 的三轮 SPN，每轮都是</p>
@@ -3018,5 +3018,5 @@ f=(B+o)\bmod 2^{32},\qquad f\ \&\ 0x3f=0x32,\qquad f\ \&\ 2^{18}=0,\qquad f\ \&\
 
 
 <script data-stellar-script="core" defer src="/js/navigation-init.js?v=2.0.0"></script>
-</div><noscript><style>body[data-match-toc="true"] .widget-wrapper.toc .toc ol.toc-child{display:block!important}</style></noscript><script defer src="/js/match-toc.js?v=3"></script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script></body></html>
+</div><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script><noscript><style>body[data-match-toc="true"] .widget-wrapper.toc .toc ol.toc-child{display:block!important}</style></noscript><script defer src="/js/match-toc.js?v=3"></script></body></html>
 

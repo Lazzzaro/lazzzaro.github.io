@@ -72,7 +72,7 @@
   <script type="application/ld+json" data-stellar-page-meta="">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Lazzaro","sameAs":[]},"dateCreated":"2026-11-20T17:00:00+08:00","dateModified":"2026-11-15T23:50:10+08:00","datePublished":"2026-11-20T17:00:00+08:00","description":"ISCTF 2026 为线上解题赛，赛题覆盖 WEB、MISC、CRYPTO、REVERSE、PWN、OSINT 六个方向，题目从签到位一直铺到多阶段链路，偏重真实场景与工程细节。（比赛介绍、参赛队伍、赛制与题目范围待补充）\n\nWEB复读机\n小蓝鲨的客服机器人「BlueShark-Care」有个招牌动作：回答前先复述一遍你的问题。安全团队拿到了它的渠道联调离线版和一段客服日志。传闻管理控制台...","headline":"ISCTF 2026","mainEntityOfPage":{"@type":"WebPage","@id":"https://lazzzaro.github.io/2026/11/20/match-ISCTF2026/"},"publisher":{"@type":"Organization","name":"Lazzaro","sameAs":[]},"url":"https://lazzzaro.github.io/2026/11/20/match-ISCTF2026/","image":["https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg"],"keywords":"2026赛","thumbnailUrl":"https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg"}</script>
   <link rel="preconnect" href="https://waline-blog-d3gbzr2yad290351c-1304475470.ap-shanghai.app.tcloudbase.com">
 <link rel="dns-prefetch" href="//waline-blog-d3gbzr2yad290351c-1304475470.ap-shanghai.app.tcloudbase.com">
-<link rel="stylesheet" href="/css/custom.css?v=35">
+<link rel="stylesheet" href="/css/custom.css?v=36">
 <script>
   window.MathJax = {
     tex: {
@@ -464,7 +464,7 @@
     
     <div class="top bread-nav footnote"><div class="top-row"><div class="left" id="breadcrumb"><a class="cap breadcrumb" href="/">主页</a>
 <span class="sep"></span><a class="cap breadcrumb" href="/">文章</a><span class="sep"></span><a class="cap breadcrumb-link" href="/categories/match/">match</a>
-</div><div class="right"><span class="cap reading">59838 字 · 预计阅读 200 分钟</span></div></div><div class="meta-row">
+</div><div class="right"><span class="cap reading">59853 字 · 预计阅读 200 分钟</span></div></div><div class="meta-row">
 <div class="flex-row" id="post-meta"><span class="text created">发布于：<time datetime="2026-11-20T09:00:00.000Z">2026-11-20</time></span><span class="sep updated"></span><span class="text updated">更新于：<time datetime="2026-11-15T15:50:10.000Z">2026-11-15</time></span></div>
 </div></div>
     
@@ -781,11 +781,11 @@ b_j=(n_{2j}\ll4)\mid n_{2j+1}\]<p>拼出的字节流去掉末尾 <code>0x00</cod
 <p><code>intervals.txt</code> 的每句话都对应一步操作：不要看采样值本身而看相邻采样的差值；每 256 个差值组成一个 bar；<code>phase.bin</code> 只作为下标顺序使用，不参与数值运算；第 0 个采样点是参考，第一个区间是 $s_1-s_0$；取差值的奇偶性作为 1 bit；8 个 bit 按 MSB 优先拼成字节；一个 bar 的最后一个字节同时是下一个 bar 的入口值并保留在输出里；当前 bar 编号的二进制中 1 的个数为奇数时，把该 bar 的 256 个 bit 全部取反；输出以压缩格式魔数开头，实际是 <code>BZh9</code> 即 BZip2。</p>
 <p>设第 $i$ 个采样为 $s_i$，区间奇偶位为</p>
 \[
-r_i=(s_{i+1}-s_i)\bmod 2,\qquad 0\le i<352799\]<p>第 $b$ 个 bar 使用第 $256b$ 到 $256b+255$ 个区间。设当前入口值为 $e_b$、<code>phase.bin</code> 为排列 $\pi$，则该 bar 的第 $j$ 位为</p>
+r_i=(s_{i+1}-s_i)\bmod 2,\qquad 0\le i&lt;352799\]<p>第 $b$ 个 bar 使用第 $256b$ 到 $256b+255$ 个区间。设当前入口值为 $e_b$、<code>phase.bin</code> 为排列 $\pi$，则该 bar 的第 $j$ 位为</p>
 \[
-B_{b,j}=r_{256b+\pi[(e_b+j)\bmod256]}\oplus\bigl(\operatorname{popcount}(b)\bmod2\bigr),\qquad 0\le j<256\]<p>每 8 位拼一个字节：</p>
+B_{b,j}=r_{256b+\pi[(e_b+j)\bmod256]}\oplus\bigl(\operatorname{popcount}(b)\bmod2\bigr),\qquad 0\le j&lt;256\]<p>每 8 位拼一个字节：</p>
 \[
-C_b[k]=\sum_{j=0}^{7}B_{b,8k+j}2^{7-j},\qquad 0\le k<32\]<p>入口更新为</p>
+C_b[k]=\sum_{j=0}^{7}B_{b,8k+j}2^{7-j},\qquad 0\le k&lt;32\]<p>入口更新为</p>
 \[
 e_0=0,\qquad e_{b+1}=C_b[31]\]<p>把每个 $C_b$ 依次喂给 BZip2 解压器，实际在第 186 个 bar（从 0 开始计）结束，共使用 187 个 bar、5984 字节压缩数据，解压得到 30636 字节、开头为 <code>0a 0d 0d 0a</code> 的 PCAPNG。</p>
 <p>PCAPNG 继续利用对齐填充：Enhanced Packet Block（类型 6）的 packet data 后按 4 字节对齐，选项 <code>opt_comment</code> 编号为 1、长度为 1、值只有 1 字节，后面跟 3 个对齐字节，题目把这 3 个字节写成了非零数据。遍历 230 个 EPB，抽出 $230\times3=690$ 字节，开头同样是 <code>PK\x03\x04</code>，解压得 <code>fold.bin</code>（512 字节、4096 位）与 <code>orbit.txt</code>。</p>
@@ -931,7 +931,7 @@ L_3(0)=\frac{(0-1)(0-2)}{(3-1)(3-2)}=1\]<p>最后把 $s$ 按 32 字节大端作 
 \[
 p^3-q^3=(p-q)(p^2+pq+q^2)=(p-q)\bigl((p-q)^2+3pq\bigr)=d_{pq}^3+3n_1d_{pq}\]<p>令 $A=n_1\cdot\text{hint}_1$，则</p>
 \[
-A\le d_{pq}^3+3n_1d_{pq}<A+n_1\]<p>函数 $f(x)=x^3+3n_1x$ 单调递增，且</p>
+A\le d_{pq}^3+3n_1d_{pq}&lt;A+n_1\]<p>函数 $f(x)=x^3+3n_1x$ 单调递增，且</p>
 \[
 f(x+1)-f(x)=3x^2+3x+1+3n_1>n_1\]<p>所以长度只有 $n_1$ 的区间 $[A,A+n_1)$ 内最多只有一个整数解，直接二分即可。求出 $d_{pq}$ 后，因为</p>
 \[
@@ -1036,7 +1036,7 @@ M=\mathrm{fromhex}\Bigl(\bigl\|_{i=1}^{214}\,\mathrm{hex}(r_i)\Bigr)\]<p>214 个
 </blockquote>
 <p><code>challenge.json</code> 给出 <code>n</code>、<code>e=65537</code>、<code>c</code>、<code>p_high</code> 与 <code>unknown_low_bits=27</code>，并说明 <code>p_high</code> 是 $p$ 右移 27 位后的整数。RSA 中 $n=pq$，因此可以把 $p$ 写成</p>
 \[
-p=p_{\text{high}}\cdot2^{k}+x,\qquad 0\le x<2^{k},\ k=27\]<p>记 $P=p_{\text{high}}\cdot2^{k}$，则 $p=P+x$，且 $p\mid n$。也就是说，在长度仅为 $2^{27}\approx1.34\times10^{8}$ 的区间 $[P,\,P+2^{27})$ 内，一定存在一个整数 $x$ 使 $P+x$ 整除 $n$。直接枚举 $x$ 并检验 <code>n % (P+x) == 0</code> 即可恢复 $p$。</p>
+p=p_{\text{high}}\cdot2^{k}+x,\qquad 0\le x&lt;2^{k},\ k=27\]<p>记 $P=p_{\text{high}}\cdot2^{k}$，则 $p=P+x$，且 $p\mid n$。也就是说，在长度仅为 $2^{27}\approx1.34\times10^{8}$ 的区间 $[P,\,P+2^{27})$ 内，一定存在一个整数 $x$ 使 $P+x$ 整除 $n$。直接枚举 $x$ 并检验 <code>n % (P+x) == 0</code> 即可恢复 $p$。</p>
 <p>从数量级看，$n$ 有 767 bit，$p,q$ 各约 384 bit，而未知部分只有 27 bit，暴力枚举完全可行。理论上也可以用 Coppersmith：令 $f(x)=x+P$，它有一个关于 $n$ 的因子 $p\approx n^{0.5}$ 的小根 $x_0$，其上界约为</p>
 \[
 n^{\beta^2}=n^{0.25}\approx2^{191}\]<p>远大于 $2^{27}$，所以一定可解；但本题 $k$ 很小，直接枚举更简单。</p>
@@ -1603,5 +1603,5 @@ M-0x30+8(k-6)\]<p>第 8 个参数是 <code>show</code> 的 saved rbp，值为 $M
 
 
 <script data-stellar-script="core" defer src="/js/navigation-init.js?v=2.0.0"></script>
-</div><noscript><style>body[data-match-toc="true"] .widget-wrapper.toc .toc ol.toc-child{display:block!important}</style></noscript><script defer src="/js/match-toc.js?v=3"></script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script></body></html>
+</div><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script><noscript><style>body[data-match-toc="true"] .widget-wrapper.toc .toc ol.toc-child{display:block!important}</style></noscript><script defer src="/js/match-toc.js?v=3"></script></body></html>
 

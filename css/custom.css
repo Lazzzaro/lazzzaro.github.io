@@ -1248,6 +1248,14 @@ body[data-match-toc='true'] .widget-wrapper.toc .toc-item.match-toc-group.is-ope
   line-height: 1.8;
 }
 
+/* 宽公式：超出正文宽度时横向滚动，避免被 overflow: hidden 裁切 */
+.md-text mjx-container[display='true'] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 0.2rem;
+}
+
 .md-text.content p {
   line-height: 1.8;
   margin-top: 0.18em;
