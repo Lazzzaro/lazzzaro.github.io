@@ -1249,11 +1249,13 @@ body[data-match-toc='true'] .widget-wrapper.toc .toc-item.match-toc-group.is-ope
 }
 
 /* 宽公式：超出正文宽度时横向滚动，避免被 overflow: hidden 裁切 */
+/* 上下留白给 MathJax 的上下标留出空间，避免 overflow 裁掉公式顶部/底部 */
 .md-text mjx-container[display='true'] {
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
-  padding-bottom: 0.2rem;
+  padding: 0.35em 0 0.45em;
+  break-inside: avoid;
 }
 
 .md-text.content p {
